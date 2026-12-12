@@ -1,0 +1,8 @@
+{
+  "name": "Priyanshu— Personal Website",
+  "description": "Personal website, selected works, field notes, and studio guestbook by Senpai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

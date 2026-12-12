@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@custom-variant sage (&:where(.sage, .sage *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #EDEAE4;
+    color: #181715;
+  }
+
+  html.sage {
+    background-color: #D2CEBC;
+    color: #1C2017;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #9E4F26;
+    outline-offset: 3px;
+  }
+
+  html.sage button:focus-visible,
+  html.sage a:focus-visible {
+    outline-color: #465B3C;
+  }
+}
+
+/* Architectural door grooves and 3D stage */
+.door-perspective {
+  perspective: 1200px;
+}
+
+.door-slats {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    rgba(0, 0, 0, 0.16) 1px,
+    rgba(0, 0, 0, 0.16) 2px,
+    transparent 2px,
+    transparent 11px
+  );
+}
+
+.brass-plaque {
+  background: linear-gradient(
+    135deg,
+    #ECDC9E 0%,
+    #C9A65B 38%,
+    #B48D40 68%,
+    #DEC37A 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(84, 58, 12, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.brass-handle {
+  background: linear-gradient(
+    180deg,
+    #F3E2A6 0%,
+    #C8A252 50%,
+    #8E6A23 100%
+  );
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38);
+}
+
+/* Warm paper grain in cream mode & atmospheric sage-green + cream blend in sage mode */
+.paper-grain {
+  background-color: #EDEAE4;
+  background-image: radial-gradient(rgba(24, 23, 21, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.sage .paper-grain {
+  background-color: #D2CEBC;
+  background-image:
+    radial-gradient(rgba(28, 32, 23, 0.04) 1px, transparent 0),
+    radial-gradient(ellipse 80% 62% at 88% 12%, rgba(92, 104, 76, 0.56) 0%, rgba(128, 138, 108, 0.28) 44%, transparent 74%),
+    radial-gradient(ellipse 75% 60% at 12% 84%, rgba(235, 228, 207, 0.92) 0%, rgba(215, 212, 191, 0.48) 48%, transparent 78%),
+    linear-gradient(128deg, #DFD9C7 0%, #CFD0BA 38%, #AEB497 74%, #8B9376 100%);
+  background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed, fixed;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 2.4s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Organic radial feathered alpha mask so portrait dissolves seamlessly with zero box edges in Cream & Sage modes */
+.portrait-soft-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 48% 49% at 51% 56%,
+    black 50%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.25) 84%,
+    transparent 99%
+  );
+  mask-image: radial-gradient(
+    ellipse 48% 49% at 51% 56%,
+    black 50%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.25) 84%,
+    transparent 99%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle {
+    animation: none;
+  }
+}
