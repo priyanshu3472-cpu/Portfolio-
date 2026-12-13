@@ -51,6 +51,16 @@ export interface CapabilityGroup {
   items: string[];
 }
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuedDate: string;
+  certificateCode: string;
+  imageUrl: string;
+  downloadFilename: string;
+}
+
 export const SENPAI_PROFILE = {
   handle: 'senpai',
   fullName: 'Priyanshu Kumar',
@@ -93,12 +103,12 @@ export const DOOR_ROOMS: DoorRoom[] = [
   {
     id: 'web-developer',
     number: '01',
-    shortLabel: 'Web',
-    title: 'Web Developer',
-    plaqueLines: ['WEB', 'DEVELOPER'],
-    subtitle: 'END TO END, FROM SKETCH TO LIVE SITE',
+    shortLabel: 'Web / App',
+    title: 'Web / App Developer',
+    plaqueLines: ['WEB / APP', 'DEVELOPER'],
+    subtitle: 'END TO END, FROM SKETCH TO LIVE SITE & APP',
     roomDescription:
-      'Interactive web worlds, playable browser games, and responsive sites built end to end—including Suhaima’s 3D Birthday Surprise Island and the live Flaywird game on Vercel.',
+      'Interactive web worlds, playable browser games, and responsive web apps built end to end—including Suhaima’s 3D Birthday Surprise Island and the live Flaywird game on Vercel.',
     doorColor: '#1E2D4F',
     doorGradient: 'linear-gradient(160deg, #273A63 0%, #1C2A49 52%, #131E36 100%)',
     accentColor: '#3B6CB7',
@@ -307,6 +317,27 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       'English',
       'Hindi',
     ],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'cert-frontend',
+    title: 'Introduction to Front End Development',
+    issuer: 'Simplilearn SkillUp',
+    issuedDate: '15 Dec 2025',
+    certificateCode: '9589051',
+    imageUrl: '/assets/certificates/frontend-development-certificate.jpg',
+    downloadFilename: 'Priyanshu_Kumar_Front_End_Development_Certificate.jpg',
+  },
+  {
+    id: 'cert-ai',
+    title: 'Introduction to Artificial Intelligence',
+    issuer: 'Simplilearn SkillUp',
+    issuedDate: '10 Dec 2025',
+    certificateCode: '9564811',
+    imageUrl: '/assets/certificates/artificial-intelligence-certificate.jpg',
+    downloadFilename: 'Priyanshu_Kumar_Artificial_Intelligence_Certificate.jpg',
   },
 ];
 

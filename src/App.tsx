@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Award,
   Check,
   Copy,
   FileDown,
@@ -14,7 +15,9 @@ import {
   X,
 } from 'lucide-react';
 import { AbilityCardModal } from './components/AbilityCardModal';
+import { CertificationsModal } from './components/CertificationsModal';
 import { DoorsShowcase } from './components/DoorsShowcase';
+import { HireModal } from './components/HireModal';
 import { JourneySection } from './components/JourneySection';
 import { PullCordToggle } from './components/PullCordToggle';
 import { RoleFlipPad } from './components/RoleFlipPad';
@@ -35,6 +38,8 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => readStoredTheme());
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [abilityOpen, setAbilityOpen] = useState(false);
+  const [certificationsOpen, setCertificationsOpen] = useState(false);
+  const [hireOpen, setHireOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [localClock, setLocalClock] = useState<string>(() => formatLocalClock());
@@ -216,6 +221,17 @@ export default function App() {
                   <FileDown size={15} aria-hidden="true" />
                   <span>Download CV (PDF)</span>
                 </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setCertificationsOpen(true);
+                  }}
+                  className="inline-flex items-center gap-2 py-2 text-left text-[#181715] sage:text-[#1C2017] cursor-pointer"
+                >
+                  <Award size={15} aria-hidden="true" />
+                  <span>View Certifications</span>
+                </button>
               </div>
             </motion.nav>
           )}
@@ -263,13 +279,14 @@ export default function App() {
               </div>
 
               {/* Primary & Secondary Actions */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-3 pt-1">
                 <motion.button
                   type="button"
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => scrollToSection('contact')}
-                  className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#181715] text-[#FAF8F3] sage:bg-[#1E2318] sage:text-[#F4F0E5] text-sm font-semibold shadow-sm hover:opacity-92 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                  onClick={() => setHireOpen(true)}
+                  data-testid="hero-hire-me"
+                  className="inline-flex items-center gap-2.5 pl-4 pr-2 py-2 rounded-full bg-[#181715] text-[#FAF8F3] sage:bg-[#1E2318] sage:text-[#F4F0E5] text-sm font-semibold shadow-sm hover:opacity-92 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Hire me</span>
                   <span
@@ -283,19 +300,31 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('doors')}
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-[#CFC8BC] sage:border-[#9CA38A] bg-[#FAF8F3]/75 sage:bg-[#F3EFE2]/78 text-sm font-medium text-[#181715] sage:text-[#1C2017] hover:border-[#181715] sage:hover:border-[#1E2318] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-full border border-[#CFC8BC] sage:border-[#9CA38A] bg-[#FAF8F3]/75 sage:bg-[#F3EFE2]/78 text-sm font-medium text-[#181715] sage:text-[#1C2017] hover:border-[#181715] sage:hover:border-[#1E2318] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   See my work
                 </button>
 
-                <a
-                  href={SENPAI_PROFILE.resumeUrl}
-                  download="Priyanshu_Kumar_Resume.pdf"
-                  className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-[#57534E] sage:text-[#3A4031] hover:text-[#9E4F26] sage:hover:text-[#1C2017] underline underline-offset-4 decoration-[#C8C2B7] sage:decoration-[#949B82] transition-colors whitespace-nowrap shrink-0"
-                >
-                  <FileDown size={15} aria-hidden="true" />
-                  <span>Download CV</span>
-                </a>
+                <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-2 pl-1">
+                  <a
+                    href={SENPAI_PROFILE.resumeUrl}
+                    download="Priyanshu_Kumar_Resume.pdf"
+                    className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-[#57534E] sage:text-[#3A4031] hover:text-[#9E4F26] sage:hover:text-[#1C2017] underline underline-offset-4 decoration-[#C8C2B7] sage:decoration-[#949B82] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <FileDown size={15} aria-hidden="true" />
+                    <span>Download CV</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setCertificationsOpen(true)}
+                    data-testid="hero-view-certifications"
+                    className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-[#57534E] sage:text-[#3A4031] hover:text-[#9E4F26] sage:hover:text-[#1C2017] underline underline-offset-4 decoration-[#C8C2B7] sage:decoration-[#949B82] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Award size={15} aria-hidden="true" />
+                    <span>View Certifications</span>
+                  </button>
+                </div>
               </div>
             </motion.div>
 
@@ -373,7 +402,7 @@ export default function App() {
         </section>
 
         {/* Centerpiece: Magic Happens Behind the Doors (3D Arched Doors + Room Views) */}
-        <DoorsShowcase onNavigateContact={() => scrollToSection('contact')} />
+        <DoorsShowcase onNavigateContact={() => setHireOpen(true)} />
 
         {/* Time-Travel Scroll-Synced Journey Section */}
         <JourneySection />
@@ -401,9 +430,11 @@ export default function App() {
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                <a
-                  href={`mailto:${SENPAI_PROFILE.email}`}
-                  className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#FAF8F3] text-[#141311] text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+                <button
+                  type="button"
+                  onClick={() => setHireOpen(true)}
+                  data-testid="contact-hire-me"
+                  className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#FAF8F3] text-[#141311] text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Hire me</span>
                   <span
@@ -412,7 +443,7 @@ export default function App() {
                   >
                     <ArrowRight size={15} />
                   </span>
-                </a>
+                </button>
 
                 <a
                   href={SENPAI_PROFILE.resumeUrl}
@@ -422,6 +453,16 @@ export default function App() {
                   <FileDown size={15} aria-hidden="true" />
                   <span>Download CV</span>
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => setCertificationsOpen(true)}
+                  data-testid="contact-view-certifications"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-sm font-medium text-[#F4F1EC] hover:border-white/50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <Award size={15} aria-hidden="true" />
+                  <span>View Certifications</span>
+                </button>
               </div>
             </div>
 
@@ -541,8 +582,13 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Interactive Ability Card Modal */}
+      {/* Interactive Ability Card, Certifications & Hire Enquiry Modals */}
       <AbilityCardModal open={abilityOpen} onClose={() => setAbilityOpen(false)} />
+      <CertificationsModal
+        open={certificationsOpen}
+        onClose={() => setCertificationsOpen(false)}
+      />
+      <HireModal open={hireOpen} onClose={() => setHireOpen(false)} />
     </div>
   );
 }

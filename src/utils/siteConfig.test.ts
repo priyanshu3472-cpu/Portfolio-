@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CERTIFICATIONS,
   DOOR_ROOMS,
   extractInstagramHandle,
   filterJourneyItems,
@@ -63,10 +64,10 @@ test('PORTFOLIO_PROJECTS includes Birthday Surprise Island 3D, Creator Portfolio
   assert.equal(flaywird?.liveUrl, 'https://falpy-bird-arced.vercel.app');
 });
 
-test('DOOR_ROOMS has 4 aesthetic doors including Web Developer (with Birthday Island & Flaywird) and FLP Work', () => {
+test('DOOR_ROOMS has 4 aesthetic doors including Web / App Developer (with Birthday Island & Flaywird) and FLP Work', () => {
   assert.equal(DOOR_ROOMS.length, 4);
-  assert.equal(DOOR_ROOMS[0].title, 'Web Developer');
-  assert.deepEqual(DOOR_ROOMS[0].plaqueLines, ['WEB', 'DEVELOPER']);
+  assert.equal(DOOR_ROOMS[0].title, 'Web / App Developer');
+  assert.deepEqual(DOOR_ROOMS[0].plaqueLines, ['WEB / APP', 'DEVELOPER']);
   assert.equal(getDoorRoomById('flp-work').title, 'FLP Work');
 
   const webDevProjects = getProjectsForDoor(PORTFOLIO_PROJECTS, 'web-developer').map((p) => p.id);
@@ -83,6 +84,23 @@ test('getClosestDoorIndex maps horizontal scroll offset to clamped door index', 
   assert.equal(getClosestDoorIndex(520, 260, 4), 2);
   assert.equal(getClosestDoorIndex(9999, 260, 4), 3);
   assert.equal(getClosestDoorIndex(-40, 260, 4), 0);
+});
+
+test('CERTIFICATIONS exposes both cropped Simplilearn certificates with safe download filenames', () => {
+  assert.equal(CERTIFICATIONS.length, 2);
+  const [frontend, ai] = CERTIFICATIONS;
+
+  assert.equal(frontend.id, 'cert-frontend');
+  assert.equal(frontend.certificateCode, '9589051');
+  assert.equal(frontend.imageUrl, '/assets/certificates/frontend-development-certificate.jpg');
+  assert.ok(frontend.downloadFilename.endsWith('.jpg'));
+  assert.equal(sanitizeExternalUrl(frontend.imageUrl), frontend.imageUrl);
+
+  assert.equal(ai.id, 'cert-ai');
+  assert.equal(ai.certificateCode, '9564811');
+  assert.equal(ai.imageUrl, '/assets/certificates/artificial-intelligence-certificate.jpg');
+  assert.ok(ai.downloadFilename.endsWith('.jpg'));
+  assert.equal(sanitizeExternalUrl(ai.imageUrl), ai.imageUrl);
 });
 
 test('pull-cord toggle threshold triggers only when pulled far enough', () => {
